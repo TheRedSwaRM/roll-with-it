@@ -2,32 +2,38 @@
     import Dice from "$lib/components/Dice.svelte";
     import Stepper from "$lib/components/Stepper.svelte";
 
-    let count = 2
+    let count = 2;
+    let min_value = 0;
+    let max_value = 3;
+    let reroll = {};
+
+    function rerollComponent() {
+        reroll = {};
+    }
 </script>
 
 <h1>Welcome to SvelteKit</h1>
 <p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
 
 <!-- Add choice what kind of dice (standard, mob, hireling) -->
-
-<h1>LET IT RIDE</h1>
-<!-- for each number of dice set -->
- <!-- display dice -->
+{#key reroll}
 {#each {length: count}}
-    <Dice min={0} max={3}/>
+    <Dice min={min_value} max={max_value}/>
 {/each}
+{/key}
 
 <!-- Number of dice set here -->
 Number of Dice
-<Stepper/>
+<Stepper bind:value={count} />
+<br>
 
-<!-- Minimum value of dice -->
 Minimum Dice Value
-<Stepper/>
+<Stepper bind:value={min_value} />
+<br>
 
-<!-- Maximum value of dice -->
 Maximum Dice value
-<Stepper/>
+<Stepper bind:value={max_value} />
+<br>
 
 <!-- Roll Button here -->
-Roll Button Here
+<button on:click={rerollComponent}>LET IT RIDE</button>
