@@ -7,20 +7,53 @@
     let max_value = 3;
     let reroll = {};
 
-    function rerollComponent() {
+    function rerollDice(){
         reroll = {};
     }
+
+    function setStandardDice(){
+        count = 2;
+        min_value = 1;
+        max_value = 6;
+    }
+
+    function setBattleDice(){
+        count = 2;
+        min_value = 0;
+        max_value = 3;
+    }
+
+    function setMobDie(){
+        count = 1;
+        min_value = 1;
+        max_value = 3;
+    }
+
+    function setHirelingDie(){
+        count = 1;
+        min_value = 1;
+        max_value = 6;
+    }
+
 </script>
 
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
-
 <!-- Add choice what kind of dice (standard, mob, hireling) -->
+<p>Welcome to Roll With It</p>
+
+<p>A Dice App built for playing Root: A Game of Woodland Might and Right</p><br>
+
+<button on:click={setStandardDice}>Standard Dice</button>
+<button on:click={setBattleDice}>Battle Dice</button>
+<button on:click={setMobDie}>Mob Die</button>
+<button on:click={setHirelingDie}>Hireling Die</button>
+
+<br><br>
 {#key reroll}
 {#each {length: count}}
     <Dice min={min_value} max={max_value}/>
 {/each}
 {/key}
+<br>
 
 <!-- Number of dice set here -->
 Number of Dice
@@ -36,4 +69,4 @@ Maximum Dice value
 <br>
 
 <!-- Roll Button here -->
-<button on:click={rerollComponent}>LET IT RIDE</button>
+<button on:click={rerollDice}>LET IT RIDE</button>
