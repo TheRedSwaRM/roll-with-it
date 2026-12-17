@@ -31,7 +31,6 @@ COPY package.json .
 EXPOSE 3000
 
 # Set environment variable of docker node to production
-# I guess this is where the os.environ.get = "production" comes from?
 ENV NODE_ENV=production
 
 # Execute NodeJS to run the build/ folder...?

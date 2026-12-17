@@ -11,7 +11,7 @@
   };
 </script>
 
-<button on:click={decrement}>-1</button>
+<button onclick={decrement}>-1</button>
 <!-- Bind the input value to the 'value' store -->
 <input type="number" bind:value={value} />
-<button on:click={increment}>+1</button>
+<button onclick={increment}>+1</button>

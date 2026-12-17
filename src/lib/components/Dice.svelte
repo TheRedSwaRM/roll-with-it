@@ -5,7 +5,7 @@
         return Math.floor(Math.random() * (max - min + 1) + min);
         }
 
-    let dice_roll = getDiceRoll(min, max)
+    let dice_roll = $derived(getDiceRoll(min, max));
 </script>
 
 <h2>DICE: {dice_roll}</h2>

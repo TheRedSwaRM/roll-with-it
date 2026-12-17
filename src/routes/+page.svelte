@@ -42,10 +42,10 @@
 
 <p>A Dice App built for playing Root: A Game of Woodland Might and Right</p><br>
 
-<button on:click={setStandardDice}>Standard Dice</button>
-<button on:click={setBattleDice}>Battle Dice</button>
-<button on:click={setMobDie}>Mob Die</button>
-<button on:click={setHirelingDie}>Hireling Die</button>
+<button onclick={setStandardDice}>Standard Dice</button>
+<button onclick={setBattleDice}>Battle Dice</button>
+<button onclick={setMobDie}>Mob Die</button>
+<button onclick={setHirelingDie}>Hireling Die</button>
 
 <br><br>
 {#key reroll}
@@ -69,4 +69,4 @@ Maximum Dice value
 <br>
 
 <!-- Roll Button here -->
-<button on:click={rerollDice}>LET IT RIDE</button>
+<button onclick={rerollDice}>LET IT RIDE</button>
