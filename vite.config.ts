@@ -14,7 +14,7 @@ export default defineConfig({
 				fallback: "index.html"
 			}),
 			paths: {
-				base: process.argv.includes("dev") ? "" : "/roll-with-it"
+				base: "/roll-with-it"
 			}
 		})
 	]
