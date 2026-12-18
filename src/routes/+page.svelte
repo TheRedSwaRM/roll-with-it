@@ -1,6 +1,6 @@
 <script>
-	import Dice from '#lib/components/Dice.svelte';
-	import Stepper from '#lib/components/Stepper.svelte';
+	import Dice from "#lib/components/Dice.svelte";
+	import Stepper from "#lib/components/Stepper.svelte";
 
 	let count = 2;
 	let min_value = 0;
