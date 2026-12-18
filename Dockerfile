@@ -1,38 +1,18 @@
-# Use specific base image with Alpine linux
-# Alpine linux is lightweight
-FROM node:22-alpine AS builder
+FROM node:22-alpine AS deps
 WORKDIR /app
-
-# Copy package manager config
 COPY package*.json ./
-
-# Install dependencies
 RUN npm ci
-
-# Copy the rest of the source files
 COPY . .
 
-# Build the sveltekit app
+FROM deps AS lint
+RUN npm run lint && npm run check
+
+FROM deps AS builder
 RUN npm run build
 
-# Remove any dev related dependencies and keep production-related stuff in
-RUN npm prune --production
+FROM scratch AS export
+COPY --from=builder /app/build /
 
-# Fresh alpine image for the app to run in
-FROM node:22-alpine
-WORKDIR /app
-
-# Copy built files from builder image
-COPY --from=builder /app/build build/
-COPY --from=builder /app/node_modules node_modules/
-COPY package.json .
-
-# Expose port 3000 of Docker container for our browser or local to connect to
-EXPOSE 3000
-
-# Set environment variable of docker node to production
-ENV NODE_ENV=production
-
-# Execute NodeJS to run the build/ folder...?
-# And from here our up now runs...?
-CMD [ "node", "build" ]
+FROM nginx:alpine
+COPY --from=builder /app/build /usr/share/nginx/html
+EXPOSE 80
