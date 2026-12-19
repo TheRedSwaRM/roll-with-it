@@ -16,6 +16,8 @@
 	"devDependencies": {
 		"@eslint/compat": "^2.0.2",
 		"@eslint/js": "^9.39.2",
+		"@fontsource-variable/libre-baskerville": "^5.3.1",
+		"@fontsource/fondamento": "^5.3.1",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/load-config": "^0.2.2",

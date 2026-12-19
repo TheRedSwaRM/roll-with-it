@@ -36,16 +36,25 @@
 	}
 </script>
 
-<!-- Add choice what kind of dice (standard, mob, hireling) -->
-<p>Welcome to Roll With It</p>
+<style>
+	h1 {
+		font-family: "Fondamento", cursive;
+	}
+
+	p {
+		font-family: "Libre Baskerville", serif;
+	}
+</style>
+
+<h1>Roll with It</h1>
 
 <p>A Dice App built for playing Root: A Game of Woodland Might and Right</p>
 <br />
 
-<button onclick={setStandardDice}>Standard Dice</button>
-<button onclick={setBattleDice}>Battle Dice</button>
-<button onclick={setMobDie}>Mob Die</button>
-<button onclick={setHirelingDie}>Hireling Die</button>
+<button onclick={setStandardDice}><h1>Standard Dice</h1></button>
+<button onclick={setBattleDice}><h1>Battle Dice</h1></button>
+<button onclick={setMobDie}><h1>Mob Die</h1></button>
+<button onclick={setHirelingDie}><h1>Hireling Die</h1></button>
 
 <br /><br />
 {#key reroll}
@@ -56,17 +65,17 @@
 <br />
 
 <!-- Number of dice set here -->
-Number of Dice
+<h1>Number of Dice</h1>
 <Stepper bind:value={count} />
 <br />
 
-Minimum Dice Value
+<h1>Minimum Dice Value</h1>
 <Stepper bind:value={min_value} />
 <br />
 
-Maximum Dice value
+<h1>Maximum Dice Value</h1>
 <Stepper bind:value={max_value} />
 <br />
 
 <!-- Roll Button here -->
-<button onclick={rerollDice}>LET IT RIDE</button>
+<button onclick={rerollDice}><h1>LET IT RIDE</h1></button>
