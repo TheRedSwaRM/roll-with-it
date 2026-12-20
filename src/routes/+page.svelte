@@ -36,16 +36,6 @@
 	}
 </script>
 
-<style>
-	h1 {
-		font-family: "Fondamento", cursive;
-	}
-
-	p {
-		font-family: "Libre Baskerville", serif;
-	}
-</style>
-
 <h1>Roll with It</h1>
 
 <p>A Dice App built for playing Root: A Game of Woodland Might and Right</p>
@@ -79,3 +69,13 @@
 
 <!-- Roll Button here -->
 <button onclick={rerollDice}><h1>LET IT RIDE</h1></button>
+
+<style>
+	h1 {
+		font-family: "Fondamento", cursive;
+	}
+
+	p {
+		font-family: "Libre Baskerville", serif;
+	}
+</style>

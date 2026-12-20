@@ -1,6 +1,6 @@
 <script lang="ts">
-	import '@fontsource-variable/libre-baskerville';
-	import '@fontsource/fondamento';
+	import "@fontsource-variable/libre-baskerville";
+	import "@fontsource/fondamento";
 	import "./layout.css";
 	import favicon from "#lib/assets/favicon.svg";
 
