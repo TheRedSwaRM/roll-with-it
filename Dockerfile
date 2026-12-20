@@ -8,6 +8,8 @@ FROM deps AS lint
 RUN npm run lint && npm run check
 
 FROM deps AS builder
+ARG BASE_PATH=""
+ENV BASE_PATH=$BASE_PATH
 RUN npm run build
 
 FROM scratch AS export

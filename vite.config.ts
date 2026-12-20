@@ -7,15 +7,15 @@ export default defineConfig({
 	plugins: [
 		tailwindcss(),
 		sveltekit({
-			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
-			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
-			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
 			adapter: adapter({
-				fallback: "index.html"
+				fallback: "404.html"
 			}),
 			paths: {
-				base: "/roll-with-it"
+				base: (process.env.BASE_PATH ?? "") as "" | `/${string}`
 			}
 		})
-	]
+	],
+	server: {
+		watch: { usePolling: process.env.CHOKIDAR_USEPOLLING === "true" }
+	}
 });
