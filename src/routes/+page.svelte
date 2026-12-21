@@ -35,39 +35,43 @@
 		max_value = 6;
 	}
 </script>
+<div class="flex flex-col items-center justify-center min-h-screen py-4">
+	<h1 class="text-3xl font-bold">Roll with It</h1>
+	<p class="italic">Inspired by Root: A Game of Woodland Might and Right</p>
+	<br />
 
-<h1 class="text-3xl font-bold mb-4">Roll with It</h1>
-<p>A Dice App built for playing Root: A Game of Woodland Might and Right</p>
-<br />
+	<div class="flex flex-row items-center justify-center gap-4">
+		<button class="bg-gray-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" onclick={setStandardDice}><h1>Standard Dice</h1></button>
+		<button class="bg-gray-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" onclick={setBattleDice}><h1>Battle Dice</h1></button>
+		<button class="bg-gray-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded" onclick={setMobDie}><h1>Mob Die</h1></button>
+		<button class="bg-gray-500 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded" onclick={setHirelingDie}><h1>Hireling Die</h1></button>
+	</div>
+	<br />
 
-<button onclick={setStandardDice}><h1>Standard Dice</h1></button>
-<button onclick={setBattleDice}><h1>Battle Dice</h1></button>
-<button onclick={setMobDie}><h1>Mob Die</h1></button>
-<button onclick={setHirelingDie}><h1>Hireling Die</h1></button>
+	<div class="flex flex-row items-center justify-center gap-4">
+	{#key reroll}
+		{#each { length: count }}
+			<Dice min={min_value} max={max_value} />
+		{/each}
+	{/key}
+	</div>
+	<br />
 
-<br /><br />
-{#key reroll}
-	{#each { length: count }}
-		<Dice min={min_value} max={max_value} />
-	{/each}
-{/key}
-<br />
+	<h1>Number of Dice</h1>
+	<Stepper bind:value={count} />
+	<br />
 
-<!-- Number of dice set here -->
-<h1>Number of Dice</h1>
-<Stepper bind:value={count} />
-<br />
+	<h1>Minimum Dice Value</h1>
+	<Stepper bind:value={min_value} />
+	<br />
 
-<h1>Minimum Dice Value</h1>
-<Stepper bind:value={min_value} />
-<br />
+	<h1>Maximum Dice Value</h1>
+	<Stepper bind:value={max_value} />
+	<br />
 
-<h1>Maximum Dice Value</h1>
-<Stepper bind:value={max_value} />
-<br />
-
-<!-- Roll Button here -->
-<button onclick={rerollDice}><h1>LET IT RIDE</h1></button>
+	<!-- Roll Button here -->
+	<button class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" onclick={rerollDice}><h1>LET IT RIDE</h1></button>
+</div>
 
 <style>
 	h1 {
@@ -76,5 +80,9 @@
 
 	p {
 		font-family: "Libre Baskerville", serif;
+	}
+
+	button {
+		cursor: pointer;
 	}
 </style>
