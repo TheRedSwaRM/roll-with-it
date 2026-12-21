@@ -35,25 +35,38 @@
 		max_value = 6;
 	}
 </script>
-<div class="flex flex-col items-center justify-center min-h-screen py-4">
+
+<div class="flex min-h-screen flex-col items-center justify-center py-4">
 	<h1 class="text-3xl font-bold">Roll with It</h1>
 	<p class="italic">Inspired by Root: A Game of Woodland Might and Right</p>
 	<br />
 
 	<div class="flex flex-row items-center justify-center gap-4">
-		<button class="bg-gray-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" onclick={setStandardDice}><h1>Standard Dice</h1></button>
-		<button class="bg-gray-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" onclick={setBattleDice}><h1>Battle Dice</h1></button>
-		<button class="bg-gray-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded" onclick={setMobDie}><h1>Mob Die</h1></button>
-		<button class="bg-gray-500 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded" onclick={setHirelingDie}><h1>Hireling Die</h1></button>
+		<button
+			class="rounded bg-gray-500 px-4 py-2 font-bold text-white hover:bg-blue-700"
+			onclick={setStandardDice}><h1>Standard Dice</h1></button
+		>
+		<button
+			class="rounded bg-gray-500 px-4 py-2 font-bold text-white hover:bg-green-700"
+			onclick={setBattleDice}><h1>Battle Dice</h1></button
+		>
+		<button
+			class="rounded bg-gray-500 px-4 py-2 font-bold text-white hover:bg-yellow-700"
+			onclick={setMobDie}><h1>Mob Die</h1></button
+		>
+		<button
+			class="rounded bg-gray-500 px-4 py-2 font-bold text-white hover:bg-purple-700"
+			onclick={setHirelingDie}><h1>Hireling Die</h1></button
+		>
 	</div>
 	<br />
 
 	<div class="flex flex-row items-center justify-center gap-4">
-	{#key reroll}
-		{#each { length: count }}
-			<Dice min={min_value} max={max_value} />
-		{/each}
-	{/key}
+		{#key reroll}
+			{#each { length: count }}
+				<Dice min={min_value} max={max_value} />
+			{/each}
+		{/key}
 	</div>
 	<br />
 
@@ -70,7 +83,10 @@
 	<br />
 
 	<!-- Roll Button here -->
-	<button class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" onclick={rerollDice}><h1>LET IT RIDE</h1></button>
+	<button
+		class="rounded bg-green-500 px-4 py-2 font-bold text-white hover:bg-green-700"
+		onclick={rerollDice}><h1>LET IT RIDE</h1></button
+	>
 </div>
 
 <style>
