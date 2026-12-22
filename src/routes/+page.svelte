@@ -92,14 +92,11 @@
 <style>
 	:global(body) {
 		background-image: url("#lib/assets/background_image.png");
+		font-family: "Libre Baskerville", serif;
 	}
 
 	h1 {
 		font-family: "Fondamento", cursive;
-	}
-
-	p {
-		font-family: "Libre Baskerville", serif;
 	}
 
 	button {
