@@ -105,5 +105,4 @@
 	button {
 		cursor: pointer;
 	}
-
 </style>
