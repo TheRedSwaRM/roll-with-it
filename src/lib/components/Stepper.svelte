@@ -17,3 +17,15 @@
 	<input type="number" bind:value />
 	<button onclick={increment}>+1</button>
 </div>
+
+<style>
+	button {
+		padding: 0.5rem;
+		cursor: pointer;
+	}
+	input {
+		width: 10rem;
+		text-align: center;
+		font-size: 1rem;
+	}
+</style>

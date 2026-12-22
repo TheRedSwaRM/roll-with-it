@@ -90,6 +90,10 @@
 </div>
 
 <style>
+	:global(body) {
+		background-image: url("#lib/assets/background_image.png");
+	}
+
 	h1 {
 		font-family: "Fondamento", cursive;
 	}
@@ -101,4 +105,5 @@
 	button {
 		cursor: pointer;
 	}
+
 </style>
