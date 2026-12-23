@@ -36,32 +36,32 @@
 	}
 </script>
 
-<div class="flex min-h-screen flex-col items-center justify-center py-4">
+<div class="flex min-h-screen flex-col items-center justify-center p-4">
 	<h1 class="text-3xl font-bold">Roll with It</h1>
-	<p class="italic">Inspired by Root: A Game of Woodland Might and Right</p>
+	<p class="text-center italic">Inspired by Root: A Game of Woodland Might and Right</p>
 	<br />
 
-	<div class="flex flex-row items-center justify-center gap-4">
+	<div class="flex flex-wrap items-center justify-center gap-2">
 		<button
-			class="rounded bg-gray-500 px-4 py-2 font-bold text-white hover:bg-blue-700"
+			class="h-[2.5rem] w-[8.5rem] cursor-pointer rounded bg-[url('#lib/assets/button_frame_nav.png')] bg-contain bg-center bg-no-repeat px-4 py-2"
 			onclick={setStandardDice}><h1>Standard Dice</h1></button
 		>
 		<button
-			class="rounded bg-gray-500 px-4 py-2 font-bold text-white hover:bg-green-700"
+			class="h-[2.5rem] w-[8.5rem] cursor-pointer rounded bg-[url('#lib/assets/button_frame_nav.png')] bg-contain bg-center bg-no-repeat px-4 py-2"
 			onclick={setBattleDice}><h1>Battle Dice</h1></button
 		>
 		<button
-			class="rounded bg-gray-500 px-4 py-2 font-bold text-white hover:bg-yellow-700"
+			class="h-[2.5rem] w-[8.5rem] cursor-pointer rounded bg-[url('#lib/assets/button_frame_nav.png')] bg-contain bg-center bg-no-repeat px-4 py-2"
 			onclick={setMobDie}><h1>Mob Die</h1></button
 		>
 		<button
-			class="rounded bg-gray-500 px-4 py-2 font-bold text-white hover:bg-purple-700"
+			class="h-[2.5rem] w-[8.5rem] cursor-pointer rounded bg-[url('#lib/assets/button_frame_nav.png')] bg-contain bg-center bg-no-repeat px-4 py-2"
 			onclick={setHirelingDie}><h1>Hireling Die</h1></button
 		>
 	</div>
 	<br />
 
-	<div class="flex flex-row items-center justify-center gap-4">
+	<div class="flex flex-wrap items-center justify-center gap-4">
 		{#key reroll}
 			{#each { length: count }}
 				<Dice min={min_value} max={max_value} />
@@ -84,7 +84,7 @@
 
 	<!-- Roll Button here -->
 	<button
-		class="rounded bg-green-500 px-4 py-2 font-bold text-white hover:bg-green-700"
+		class="h-[2.5rem] w-[8.5rem] cursor-pointer bg-[url('#lib/assets/button_frame_reroll.png')] bg-contain bg-center bg-no-repeat px-4 py-2 text-lg"
 		onclick={rerollDice}><h1>LET IT RIDE</h1></button
 	>
 </div>
@@ -97,9 +97,5 @@
 
 	h1 {
 		font-family: "Fondamento", cursive;
-	}
-
-	button {
-		cursor: pointer;
 	}
 </style>

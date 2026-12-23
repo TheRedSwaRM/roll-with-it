@@ -15,22 +15,21 @@
 
 <div class="flex items-center justify-center gap-2">
 	<button onclick={decrement}>
-		<img src={minus_one_button} alt="Decrement" height="36px" width="36px" />
+		<img src={minus_one_button} alt="Decrement" class="h-[2rem] w-[2rem]" />
 	</button>
 	<!-- Bind the input value to the 'value' store -->
-	<input type="number" bind:value />
+	<input
+		type="number"
+		bind:value
+		class="h-[3rem] w-[10rem] border-none bg-transparent bg-[url('#lib/assets/input_frame.png')] bg-center bg-no-repeat text-center outline-none"
+	/>
 	<button onclick={increment}>
-		<img src={plus_one_button} alt="Increment" height="36px" width="36px" />
+		<img src={plus_one_button} alt="Increment" class="h-[2rem] w-[2rem]" />
 	</button>
 </div>
 
 <style>
 	button {
 		cursor: pointer;
-	}
-	input {
-		width: 10rem;
-		text-align: center;
-		font-size: 1rem;
 	}
 </style>
