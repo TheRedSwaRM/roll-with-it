@@ -1,15 +1,12 @@
 <script>
 	import Dice from "#lib/components/Dice.svelte";
 	import Stepper from "#lib/components/Stepper.svelte";
+	import { getDiceRolls, getInitialDiceRolls } from "#lib/utils/dice-handler";
 
 	let count = 2;
 	let min_value = 0;
 	let max_value = 3;
-	let reroll = {};
-
-	function rerollDice() {
-		reroll = {};
-	}
+	let dice_rolls = getInitialDiceRolls(min_value, count);
 
 	function setStandardDice() {
 		count = 2;
@@ -62,9 +59,9 @@
 	<br />
 
 	<div class="flex flex-wrap items-center justify-center gap-4">
-		{#key reroll}
-			{#each { length: count }}
-				<Dice min={min_value} max={max_value} />
+		{#key dice_rolls}
+			{#each dice_rolls as roll}
+				<Dice value={roll} />
 			{/each}
 		{/key}
 	</div>
@@ -85,7 +82,10 @@
 	<!-- Roll Button here -->
 	<button
 		class="h-[2.5rem] w-[8.5rem] cursor-pointer bg-[url('#lib/assets/reroll-button-frame.png')] bg-contain bg-center bg-no-repeat px-4 py-2 text-lg"
-		onclick={rerollDice}><h1>LET IT RIDE</h1></button
+		onclick={() => {
+			dice_rolls = getDiceRolls(min_value, max_value, count);
+		}}
+	><h1>LET IT RIDE</h1></button
 	>
 </div>
 
