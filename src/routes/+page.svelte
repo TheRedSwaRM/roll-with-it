@@ -1,12 +1,20 @@
-<script>
+<script lang="ts">
 	import Dice from "#lib/components/Dice.svelte";
 	import Stepper from "#lib/components/Stepper.svelte";
 	import { getDiceRolls, getInitialDiceRolls } from "#lib/utils/dice-handler";
 
-	let count = 2;
-	let min_value = 0;
-	let max_value = 3;
-	let dice_rolls = getInitialDiceRolls(min_value, count);
+	let count: number = $state(2);
+	let min_value: number = $state(0);
+	let max_value: number = $state(3);
+	let dice_rolls = $state<number[]>([]);
+
+	$effect(() => {
+		if (count > dice_rolls.length) {
+			dice_rolls = [...dice_rolls, ...getInitialDiceRolls(min_value, count - dice_rolls.length)];
+		} else if (count < dice_rolls.length) {
+			dice_rolls = dice_rolls.slice(0, count);
+		}
+	});
 
 	function setStandardDice() {
 		count = 2;
@@ -59,11 +67,11 @@
 	<br />
 
 	<div class="flex flex-wrap items-center justify-center gap-4">
-		{#key dice_rolls}
-			{#each dice_rolls as roll}
-				<Dice value={roll} />
-			{/each}
-		{/key}
+
+	{#each dice_rolls as roll, i (i)}
+		<Dice value={roll} />
+	{/each}
+	
 	</div>
 	<br />
 
