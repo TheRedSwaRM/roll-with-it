@@ -45,7 +45,8 @@
 		"framework7-svelte": "^9.0.3"
 	},
 	"imports": {
-		"#lib/utils/*": "./src/lib/utils/*.ts",
+		"#lib/utils/*": "./src/lib/utils/*.svelte.ts",
+		"#lib/models/*": "./src/lib/models/*.svelte.ts",
 		"#lib/*": "./src/lib/*"
 	}
 }
