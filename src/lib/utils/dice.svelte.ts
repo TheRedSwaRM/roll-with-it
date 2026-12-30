@@ -8,7 +8,9 @@
  */
 export function getDiceRolls(min: number, max: number, count: number): number[] {
 	if (count <= 0) return [];
-	return Array(count).fill(0).map((_) => Math.floor(Math.random() * (max - min + 1) + min));
+	return Array(count)
+		.fill(0)
+		.map((_) => Math.floor(Math.random() * (max - min + 1) + min));
 }
 
 /**
