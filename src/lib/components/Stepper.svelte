@@ -2,6 +2,7 @@
 	import minus_one_button from "#lib/assets/minus-one-button.png";
 	import plus_one_button from "#lib/assets/plus-one-button.png";
 	export let value = 0;
+	export let label = "";
 
 	const increment = () => {
 		value = value + 1;
@@ -12,11 +13,11 @@
 	};
 </script>
 
+<h1 class="font-['Fondamento'] text-lg">{label}</h1>
 <div class="flex items-center justify-center gap-2">
 	<button onclick={decrement}>
 		<img src={minus_one_button} alt="Decrement" class="h-[2rem] w-[2rem]" />
 	</button>
-
 	<input
 		type="number"
 		bind:value
