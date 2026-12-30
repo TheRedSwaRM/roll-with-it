@@ -1,39 +1,8 @@
-<script>
+<script lang="ts">
 	import Dice from "#lib/components/Dice.svelte";
 	import Stepper from "#lib/components/Stepper.svelte";
-
-	let count = 2;
-	let min_value = 0;
-	let max_value = 3;
-	let reroll = {};
-
-	function rerollDice() {
-		reroll = {};
-	}
-
-	function setStandardDice() {
-		count = 2;
-		min_value = 1;
-		max_value = 6;
-	}
-
-	function setBattleDice() {
-		count = 2;
-		min_value = 0;
-		max_value = 3;
-	}
-
-	function setMobDie() {
-		count = 1;
-		min_value = 1;
-		max_value = 3;
-	}
-
-	function setHirelingDie() {
-		count = 1;
-		min_value = 1;
-		max_value = 6;
-	}
+	import { DiceState, PRESETS } from "#lib/models/dice";
+	const dice = new DiceState();
 </script>
 
 <div class="flex min-h-screen flex-col items-center justify-center p-4">
@@ -42,51 +11,42 @@
 	<br />
 
 	<div class="flex flex-wrap items-center justify-center gap-2">
-		<button
-			class="h-[2.5rem] w-[8.5rem] cursor-pointer rounded bg-[url('#lib/assets/nav-button-frame.png')] bg-contain bg-center bg-no-repeat px-4 py-2"
-			onclick={setStandardDice}><h1>Standard Dice</h1></button
-		>
-		<button
-			class="h-[2.5rem] w-[8.5rem] cursor-pointer rounded bg-[url('#lib/assets/nav-button-frame.png')] bg-contain bg-center bg-no-repeat px-4 py-2"
-			onclick={setBattleDice}><h1>Battle Dice</h1></button
-		>
-		<button
-			class="h-[2.5rem] w-[8.5rem] cursor-pointer rounded bg-[url('#lib/assets/nav-button-frame.png')] bg-contain bg-center bg-no-repeat px-4 py-2"
-			onclick={setMobDie}><h1>Mob Die</h1></button
-		>
-		<button
-			class="h-[2.5rem] w-[8.5rem] cursor-pointer rounded bg-[url('#lib/assets/nav-button-frame.png')] bg-contain bg-center bg-no-repeat px-4 py-2"
-			onclick={setHirelingDie}><h1>Hireling Die</h1></button
-		>
+		{#each PRESETS as preset (preset.label)}
+			<button
+				class="h-[2.5rem] w-[8.5rem] cursor-pointer rounded bg-[url('#lib/assets/nav-button-frame.png')] bg-contain bg-center bg-no-repeat px-4 py-2"
+				onclick={() => dice.applyPreset(preset)}><h1>{preset.label}</h1></button
+			>
+		{/each}
 	</div>
 	<br />
 
 	<div class="flex flex-wrap items-center justify-center gap-4">
-		{#key reroll}
-			{#each { length: count }}
-				<Dice min={min_value} max={max_value} />
-			{/each}
-		{/key}
+		{#each dice.rolls as roll, i (i)}
+			<Dice value={roll} />
+		{/each}
 	</div>
+	<br />
+	
+	<button
+		class="h-[2.5rem] w-[8.5rem] cursor-pointer bg-[url('#lib/assets/reroll-button-frame.png')] bg-contain bg-center bg-no-repeat px-4 py-2 text-lg"
+		onclick={() => {
+			dice.roll();
+		}}><h1>LET IT RIDE</h1>
+	</button>
 	<br />
 
 	<h1>Number of Dice</h1>
-	<Stepper bind:value={count} />
+	<Stepper bind:value={dice.count} />
 	<br />
 
 	<h1>Minimum Dice Value</h1>
-	<Stepper bind:value={min_value} />
+	<Stepper bind:value={dice.min} />
 	<br />
 
 	<h1>Maximum Dice Value</h1>
-	<Stepper bind:value={max_value} />
+	<Stepper bind:value={dice.max} />
 	<br />
 
-	<!-- Roll Button here -->
-	<button
-		class="h-[2.5rem] w-[8.5rem] cursor-pointer bg-[url('#lib/assets/reroll-button-frame.png')] bg-contain bg-center bg-no-repeat px-4 py-2 text-lg"
-		onclick={rerollDice}><h1>LET IT RIDE</h1></button
-	>
 </div>
 
 <style>
