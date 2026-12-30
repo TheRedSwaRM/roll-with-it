@@ -6,7 +6,7 @@
 </script>
 
 <div class="flex min-h-screen flex-col items-center justify-center p-4">
-	<h1 class="text-3xl font-['Fondamento'] font-bold">Roll with It</h1>
+	<h1 class="font-['Fondamento'] text-3xl font-bold">Roll with It</h1>
 	<p class="text-center italic">Inspired by Root: A Game of Woodland Might and Right</p>
 	<br />
 
@@ -28,7 +28,7 @@
 	<br />
 
 	<button
-		class="h-[2.5rem] w-[8.5rem] cursor-pointer bg-[url('#lib/assets/reroll-button-frame.png')] bg-contain bg-center bg-no-repeat px-4 py-2 text-lg font-['Fondamento'] font-bold"
+		class="h-[2.5rem] w-[8.5rem] cursor-pointer bg-[url('#lib/assets/reroll-button-frame.png')] bg-contain bg-center bg-no-repeat px-4 py-2 font-['Fondamento'] text-lg font-bold"
 		onclick={() => {
 			dice.roll();
 		}}
@@ -36,13 +36,13 @@
 	</button>
 	<br />
 
-	<Stepper bind:value={dice.count} label="Number of Dice"/>
+	<Stepper bind:value={dice.count} label="Number of Dice" />
 	<br />
 
-	<Stepper bind:value={dice.min} label="Minimum Dice Value"/>
+	<Stepper bind:value={dice.min} label="Minimum Dice Value" />
 	<br />
 
-	<Stepper bind:value={dice.max} label="Maximum Dice Value"/>
+	<Stepper bind:value={dice.max} label="Maximum Dice Value" />
 	<br />
 </div>
 
