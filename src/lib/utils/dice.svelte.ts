@@ -27,8 +27,8 @@ export function getInitialDiceRolls(min: number, count: number): number[] {
  * Adjust the size of an existing array of dice rolls to match a new count.
  * When new dice are added (i.e., the new count is greater than the current
  * roll count), existing rolls are preserved and additional
- * rolls are initialized to `min` value. 
- * 
+ * rolls are initialized to `min` value.
+ *
  * When the new count is smaller, the array is truncated.
  *
  * @param rolls - The existing dice rolls.
