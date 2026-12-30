@@ -26,6 +26,14 @@
 		{/each}
 	</div>
 	<br />
+	
+	<button
+		class="h-[2.5rem] w-[8.5rem] cursor-pointer bg-[url('#lib/assets/reroll-button-frame.png')] bg-contain bg-center bg-no-repeat px-4 py-2 text-lg"
+		onclick={() => {
+			dice.roll();
+		}}><h1>LET IT RIDE</h1>
+	</button>
+	<br />
 
 	<h1>Number of Dice</h1>
 	<Stepper bind:value={dice.count} />
@@ -39,12 +47,6 @@
 	<Stepper bind:value={dice.max} />
 	<br />
 
-	<button
-		class="h-[2.5rem] w-[8.5rem] cursor-pointer bg-[url('#lib/assets/reroll-button-frame.png')] bg-contain bg-center bg-no-repeat px-4 py-2 text-lg"
-		onclick={() => {
-			dice.roll();
-		}}><h1>LET IT RIDE</h1></button
-	>
 </div>
 
 <style>

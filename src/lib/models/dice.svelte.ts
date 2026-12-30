@@ -9,10 +9,12 @@ export const PRESETS: DicePreset[] = [
 	{ label: "Hireling Die", count: 1, min: 1, max: 6 }
 ];
 
+const DEFAULT_BATTLE_DICE_PRESET: DicePreset = PRESETS[1];
+
 export class DiceState {
-	#count = $state(2);
-	min = $state(0);
-	max = $state(3);
+	#count = $state(DEFAULT_BATTLE_DICE_PRESET.count);
+	min = $state(DEFAULT_BATTLE_DICE_PRESET.min);
+	max = $state(DEFAULT_BATTLE_DICE_PRESET.max);
 	rolls = $state<number[]>([]);
 
 	constructor() {
