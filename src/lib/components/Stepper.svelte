@@ -24,11 +24,7 @@
 	<input
 		type="number"
 		bind:value
-<<<<<<< HEAD
-		class="h-[3rem] w-[10rem] border-none bg-transparent bg-[url('#lib/assets/input-frame.png')] bg-center bg-no-repeat text-center outline-none"
-=======
 		class="h-[3rem] w-[10rem] border-none bg-transparent bg-[url('#lib/assets/input-frame.png')] bg-contain bg-center bg-no-repeat text-center outline-none"
->>>>>>> c83b3292f3208f88fc553f04979fcd75d0bae034
 	/>
 	<button onclick={increment}>
 		<img src={plus_one_button} alt="Increment" class="h-[2rem] w-[2rem]" />
