@@ -22,7 +22,7 @@
 
 	<div class="flex flex-wrap items-center justify-center gap-4">
 		{#each dice.rolls as roll, i (i)}
-			<Dice value={roll} />
+			<Dice value={roll} rolling={dice.rolling} />
 		{/each}
 	</div>
 	<br />
