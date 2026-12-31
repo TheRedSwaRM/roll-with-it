@@ -59,6 +59,6 @@
 <style>
 	:global(body) {
 		background-image: url("#lib/assets/background-image.avif");
-		font-family: "Libre Baskerville", serif;
+		font-family: "Libre Baskerville Variable", serif;
 	}
 </style>
