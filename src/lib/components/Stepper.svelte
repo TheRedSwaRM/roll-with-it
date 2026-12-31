@@ -1,6 +1,6 @@
 <script lang="ts">
-	import minus_one_button from "#lib/assets/minus-one-button.png";
-	import plus_one_button from "#lib/assets/plus-one-button.png";
+	import minus_one_button from "#lib/assets/minus-one-button.avif";
+	import plus_one_button from "#lib/assets/plus-one-button.avif";
 	export let value = 0;
 	export let label = "";
 
@@ -21,7 +21,8 @@
 	<input
 		type="number"
 		bind:value
-		class="h-[3rem] w-[10rem] border-none bg-transparent bg-[url('#lib/assets/input-frame.png')] bg-contain bg-center bg-no-repeat text-center outline-none"
+		class="h-[3rem] w-[10rem] border-none bg-transparent bg-[url('#lib/assets/input-frame.avif')] bg-contain bg-center bg-no-repeat text-center outline-none"
+		aria-label={label}
 	/>
 	<button onclick={increment}>
 		<img src={plus_one_button} alt="Increment" class="h-[2rem] w-[2rem]" />
