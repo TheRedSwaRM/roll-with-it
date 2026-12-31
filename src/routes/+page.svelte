@@ -23,9 +23,8 @@
 	<div class="flex flex-wrap items-center justify-center gap-2">
 		{#each PRESETS as preset (preset.label)}
 			<button
-				class="h-[2.5rem] w-[8.5rem] cursor-pointer rounded bg-[url('#lib/assets/preset-button-frame.avif')] bg-contain bg-center bg-no-repeat px-4 py-2"
-				onclick={() => dice.applyPreset(preset)}><h1>{preset.label}</h1></button
-			>
+				class="text-sm h-[2.5rem] w-[8.5rem] cursor-pointer rounded bg-[url('#lib/assets/preset-button-frame.avif')] bg-contain bg-center bg-no-repeat px-4 py-2"
+				onclick={() => dice.applyPreset(preset)}>{preset.label}</button>
 		{/each}
 	</div>
 	<br />
