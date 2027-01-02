@@ -43,3 +43,8 @@ export function resizeDiceRolls(rolls: number[], min: number, count: number): nu
 	if (count > rolls.length) return [...rolls, ...getInitialDiceRolls(min, count - rolls.length)];
 	return rolls.slice(0, count);
 }
+
+export function toWholeInRange(value: number, min: number, max: number, fallback: number): number {
+	if (!Number.isFinite(value)) return fallback;
+	return Math.min(max, Math.max(min, Math.round(value)));
+}

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Dice from "#lib/components/Dice.svelte";
 	import Stepper from "#lib/components/Stepper.svelte";
-	import { DiceState, PRESETS } from "#lib/models/dice";
+	import { DiceState, PRESETS, DICE_LIMITS } from "#lib/models/dice";
 	import diceImage from "#lib/assets/dice.avif";
 	const dice = new DiceState();
 
@@ -46,13 +46,16 @@
 	</button>
 	<br />
 
-	<Stepper bind:value={dice.count} label="Number of Dice" />
+	<Stepper label="Number of Dice" value={dice.count} min={DICE_LIMITS.minCount} max={DICE_LIMITS.maxCount}
+	disabled={dice.rolling} onchange={(next) => (dice.count = next)} />
 	<br />
 
-	<Stepper bind:value={dice.min} label="Minimum Dice Value" />
+	<Stepper label="Minimum Dice Value" value={dice.min} min={DICE_LIMITS.minValue} max={dice.max}
+	disabled={dice.rolling} onchange={(next) => (dice.min = next)} />
 	<br />
 
-	<Stepper bind:value={dice.max} label="Maximum Dice Value" />
+	<Stepper label="Maximum Dice Value" value={dice.max} min={DICE_LIMITS.minValue} max={DICE_LIMITS.maxValue}
+	disabled={dice.rolling} onchange={(next) => (dice.max = next)} />
 	<br />
 </main>
 
